@@ -254,10 +254,7 @@ class CaidoClient
     end
   end
 
-  # Initialize with a caller-supplied transport. This is the seam tests use to
-  # drive the client against scripted responses without a live server; the
-  # transport only has to respond to `#query(String)` with a
-  # `{data, errors, loading}` tuple.
+  # Uses the supplied transport to send GraphQL requests.
   def initialize(@endpoint : String, instance : Transport)
     @instance = instance
   end
