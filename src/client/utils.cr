@@ -110,7 +110,9 @@ module CaidoUtils
   def self.build_optional_fields(fields : Array(Tuple(String, String?))) : Array(String)
     parts = [] of String
     fields.each do |key, value|
-      parts << %Q(#{key}: "#{escape_graphql_string(value)}") if value
+      if argument = build_optional_string(key, value)
+        parts << argument
+      end
     end
     parts
   end
@@ -127,7 +129,7 @@ module CaidoUtils
 
   # Helper to build optional string argument
   def self.build_optional_string(key : String, value : String?) : String?
-    value ? %Q(#{key}: "#{escape_graphql_string(value)}") : nil
+    value ? %Q(#{safe_name(key)}: "#{escape_graphql_string(value)}") : nil
   end
 
   # Wraps an argument list in parentheses, or returns an empty string when
