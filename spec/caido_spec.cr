@@ -1535,3 +1535,13 @@ describe "optional GraphQL arguments" do
     end
   end
 end
+
+describe "GraphQL endpoints with oversized ports" do
+  it "redacts credentials in diagnostics and raises the client connection error" do
+    endpoint = "http://user:private-password@localhost:9999999999/graphql"
+    client = CaidoClient.new(endpoint)
+    client.inspect.should_not contain("private-password")
+    error = expect_raises(CaidoClient::ConnectionError, /Invalid GraphQL endpoint/) { client.query("{ __typename }") }
+    error.message.to_s.should_not contain("private-password")
+  end
+end
