@@ -74,6 +74,10 @@ module CaidoUtils
   # Escapes a string for safe use in GraphQL queries
   # Prevents GraphQL injection attacks by escaping special characters
   def self.escape_graphql_string(value : String) : String
+    unless value.valid_encoding?
+      raise ArgumentError.new("GraphQL strings must be valid UTF-8")
+    end
+
     String.build(value.bytesize) do |io|
       value.each_char do |char|
         case char
@@ -108,13 +112,9 @@ module CaidoUtils
 
   # Helper to build optional update fields for mutations
   def self.build_optional_fields(fields : Array(Tuple(String, String?))) : Array(String)
-    parts = [] of String
-    fields.each do |key, value|
-      if argument = build_optional_string(key, value)
-        parts << argument
-      end
+    fields.compact_map do |key, value|
+      build_optional_string(key, value)
     end
-    parts
   end
 
   # Helper to build filter clause

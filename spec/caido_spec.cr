@@ -1545,3 +1545,10 @@ describe "GraphQL endpoints with oversized ports" do
     error.message.to_s.should_not contain("private-password")
   end
 end
+
+describe "malformed GraphQL string arguments" do
+  it "rejects invalid UTF-8 instead of rewriting it" do
+    invalid = String.new(Bytes[0xff])
+    expect_raises(ArgumentError, /valid UTF-8/) { CaidoUtils.to_graphql_value(invalid) }
+  end
+end
