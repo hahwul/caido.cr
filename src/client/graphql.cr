@@ -67,7 +67,7 @@ class CaidoClient
       uri.user = nil
       uri.password = nil
       uri.to_s
-    rescue URI::Error
+    rescue URI::Error | OverflowError
       redact_through_last_at(endpoint)
     end
 
@@ -206,7 +206,7 @@ class CaidoClient
       ensure
         client.close
       end
-    rescue ex : URI::Error
+    rescue ex : URI::Error | OverflowError
       raise TransportError.new("Invalid GraphQL endpoint: #{ex.message}")
     end
 
