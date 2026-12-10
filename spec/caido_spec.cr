@@ -1522,3 +1522,16 @@ describe "CaidoClient#query variables" do
     end
   end
 end
+
+describe "optional GraphQL arguments" do
+  it "validates the field name when it is emitted" do
+    CaidoUtils.build_optional_fields([{"description", "hello"}]).should eq([%q(description: "hello")])
+    CaidoUtils.build_optional_string("invalid name", nil).should be_nil
+    expect_raises(ArgumentError, /Invalid GraphQL name/) do
+      CaidoUtils.build_optional_string("invalid name", "hello")
+    end
+    expect_raises(ArgumentError, /Invalid GraphQL name/) do
+      CaidoUtils.build_optional_fields([{"invalid name", "hello"}])
+    end
+  end
+end
