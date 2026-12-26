@@ -1,5 +1,5 @@
 name: caido
-version: 0.1.0
+version: 0.2.0
 description: |
   Unofficial Crystal Shard for Caido, a security testing platform.
   Provides a GraphQL client with safe query builders for Caido's API.
